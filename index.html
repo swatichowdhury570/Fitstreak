@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak - Activity Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🏃 FitStreak</h1>
+    <p>Your Daily Fitness & Activity Tracker</p>
+</header>
+
+<main>
+
+    <section class="dashboard">
+        <h2>My Dashboard</h2>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Active Minutes</h3>
+                <p id="totalMinutes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Active Days</h3>
+                <p id="activeDays">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Weekly Goal</h3>
+                <p id="goalDisplay">300</p>
+            </div>
+        </div>
+
+        <h3>Weekly Progress</h3>
+        <progress id="progressBar" value="0" max="300"></progress>
+        <p id="progressText">0 / 300 minutes</p>
+    </section>
+
+    <section class="entry">
+        <h2>➕ Add Activity</h2>
+
+        <form id="activityForm">
+
+            <label>Date</label>
+            <input type="date" id="date" required>
+
+            <label>Activity</label>
+            <select id="activity" required>
+                <option value="">Choose activity</option>
+                <option>Walking</option>
+                <option>Cycling</option>
+                <option>Sports</option>
+                <option>Dancing</option>
+                <option>Yoga</option>
+                <option>Other</option>
+            </select>
+
+            <label>Active Minutes</label>
+            <input type="number" id="minutes"
+                   min="1" step="1" required>
+
+            <label>Energy After Activity</label>
+            <select id="energy" required>
+                <option value="">Select rating</option>
+                <option value="1">1 - Very low</option>
+                <option value="2">2 - Low</option>
+                <option value="3">3 - Moderate</option>
+                <option value="4">4 - Good</option>
+                <option value="5">5 - Very good</option>
+            </select>
+
+            <button type="submit">Save Activity</button>
+        </form>
+    </section>
+
+    <section class="history">
+        <h2>📋 Activity History</h2>
+
+        <input type="text" id="search"
+               placeholder="Search activities...">
+
+        <label>Filter by activity</label>
+        <select id="filter">
+            <option value="">All Activities</option>
+            <option>Walking</option>
+            <option>Cycling</option>
+            <option>Sports</option>
+            <option>Dancing</option>
+            <option>Yoga</option>
+            <option>Other</option>
+        </select>
+
+        <div id="records"></div>
+    </section>
+
+    <section class="chart">
+        <h2>📊 Minutes by Activity</h2>
+        <canvas id="activityChart"></canvas>
+    </section>
+
+    <section class="alerts">
+        <h2>🔔 Smart Alerts</h2>
+        <div id="alertsList"></div>
+    </section>
+
+    <section class="goal">
+        <h2>🎯 Set Weekly Goal</h2>
+
+        <input type="number" id="goalInput"
+               min="1" step="1" placeholder="Enter weekly goal">
+
+        <button id="setGoal">Update Goal</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>FitStreak © 2026 | Stay Active, Stay Healthy!</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
